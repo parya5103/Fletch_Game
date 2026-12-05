@@ -188,6 +188,8 @@ test('Arrow Out guide page has a distinct search snippet and canonical', () => {
   const guide = read('guide/index.html');
   assert.ok(guide.includes('<title>Arrow Out! Guide: Free Tap-Away Puzzle Tips</title>'));
   assert.ok(guide.includes('href="https://gogocompany.in/arrowout/guide/"'));
+  assert.match(guide, /<a class="btn" href="\.\.\/index\.html">Play Arrow Out!/,
+    'guide play CTA must return to the actual game home, not loop back to the guide');
   assert.ok(read('about.html').includes('noindex, follow'));
   assert.ok(guide.includes('rel="icon"') && guide.includes('https://gogocompany.in/favicon.svg'));
   assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
