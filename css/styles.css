@@ -631,23 +631,6 @@ footer {
   transform: translate(-50%, 0);
 }
 
-/* ===== AD SLOT STYLES ===== */
-#ad-slot {
-  display: none;
-  min-height: 50px;
-  border: 1px dashed var(--btn-border);
-  border-radius: var(--radius-md);
-  align-items: center;
-  justify-content: center;
-  color: var(--text-muted);
-  font-size: 12px;
-  background: var(--bg-card);
-}
-
-#ad-slot.visible {
-  display: flex;
-}
-
 /* ===== INSTALL BANNER STYLES ===== */
 #install-banner {
   position: fixed;
