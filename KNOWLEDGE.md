@@ -19,11 +19,11 @@ https://parya5103.github.io/Fletch_Game/ (standalone GitHub Pages from this repo
 - Web PWA: index.html + css/ + js/ modules (game, render, main, storage, pwa, ui, map, story,
   audio, bgfx, haptics, reminders, ads, analytics, gogo-notifications), sw.js service worker,
   manifest.webmanifest. Player saves live in localStorage under the arrowOut.v2 key.
-- sw.js: cache name holds a versioned cache (currently arrow-out-v50); install uses cache;
+- sw.js: cache name holds a versioned cache (currently arrow-out-v51); install uses cache;
 reload,
   activate cleans arrow-out-* caches only, page posts SKIP_WAITING on updatefound, reload
   guarded against loops. Registered by js/pwa.js.
-- js/ads.js: AdSense display unit on the home menu (slot ao-home). Fail-closed:
+- js/ads.js: retained but not loaded by the web game; website AdSense slots were removed from the game UI.
   adsAllowed() requires a configured publisher ID and cmpReady = true; ads stay OFF until a
   Google-certified CMP is active. Never fake or time-simulate a rewarded ad (PR #61 removed
   the old fake rewarded-hint demo; the rewarded-hint button is disabled).

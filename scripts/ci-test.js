@@ -502,6 +502,13 @@ console.log('# rewarded hint safety');
     'threw=' + threw + ', hints=' + h.G.getState().hintsUsed + ', fakeTimers=' + fakeTimers);
 }
 
+console.log('# publisher content and monetization surface');
+{
+  const gameHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  check('game page contains no empty AdSense placeholders or ad slots',
+    !/adsbygoogle|class=["']ad-slot|id=["']ad-slot|Ad space/i.test(gameHtml));
+}
+
 if (failures) {
   console.error('\n' + failures + ' check(s) FAILED');
   process.exit(1);
