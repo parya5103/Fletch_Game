@@ -29,7 +29,6 @@ const CORE_ASSETS = [
   './js/reminders.js',
   './js/ui.js',
   './js/main.js',
-  './js/ads.js',
   './manifest.webmanifest',
   './icons/favicon.svg'
 ];
