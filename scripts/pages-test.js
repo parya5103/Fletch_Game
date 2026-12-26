@@ -90,13 +90,13 @@ test('no-JavaScript fallback is a native required GET mailto form with only subj
   assert.match(html,/name="referrer" content="no-referrer"/);
   assert(!/window\.open\(/.test(html),'explicit same-tab link avoids popup blocking and opener access');
 });
-test('all local page links exist and home/Settings expose About, Contact, Privacy', () => {
+test('all local page links exist and home/Settings expose Guide, Contact, Privacy', () => {
   const index=read('index.html');
   const home=index.match(/<nav class="site-links"[\s\S]*?<\/nav>/)[0];
   const settings=index.slice(index.indexOf('id="dlg-settings"'),index.indexOf('id="dlg-settings"')+13000);
   for(const section of [home,settings]) for(const file of ['guide/','contact.html','privacy.html'])
     assert(section.includes(`href="${file}"`),file);
-  for(const file of ['index.html','about.html','contact.html','privacy.html','guide/index.html']) {
+  for(const file of ['index.html','about.html','contact.html','privacy.html','guide/index.html','strategy.html']) {
     const text=read(file),ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length,`duplicate IDs in ${file}`);
     for(const match of text.matchAll(/\bhref="([^"#]+)(?:#[^"]*)?"/g)) {
@@ -194,6 +194,11 @@ test('Arrow Out guide page has a distinct search snippet and canonical', () => {
   assert.ok(guide.includes('rel="icon"') && guide.includes('https://gogocompany.in/favicon.svg'));
   assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
   assert.ok(guide.includes('clear blocked exit corridors'));
+  const strategy = read('strategy.html');
+  assert.match(strategy, /rel="canonical" href="https:\\/\\/gogocompany\\.in\\/arrowout\\/strategy\\.html"/);
+  assert.match(strategy, /href="guide\\/"/, 'strategy guide should link to the canonical how-to-play page');
+  assert.doesNotMatch(strategy, /about\\.html/);
+  assert.match(guide, /href="\\.\\.\\/strategy\\.html"/, 'how-to-play guide should link to the strategy guide');
   const schemaMatch = guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schemaMatch, 'guide should expose crawlable structured data');
   const schema = JSON.parse(schemaMatch[1]);
