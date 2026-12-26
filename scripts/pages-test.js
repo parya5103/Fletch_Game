@@ -137,7 +137,7 @@ test('no visitor-facing GitHub links remain on the public info pages', () => {
 test('public pages are precached with matching worker/display version and valid inline JS', () => {
   const sw=read('sw.js'),version=read('js/pwa.js').match(/var VERSION = '(v\d+)'/)[1];
   assert.equal(sw.match(/const CACHE = 'arrow-out-(v\d+)'/)[1],version);
-  for(const file of ['contact.html','about.html','privacy.html']) assert(sw.includes(`'./${file}'`));
+  for(const file of ['contact.html','about.html','guide/','strategy.html','privacy.html']) assert(sw.includes(`'./${file}'`));
   for(const file of ['index.html','contact.html','about.html','privacy.html'])
     // Inline-JS check: skip <script> data blocks the browser would not run as JS (e.g. type="application/ld+json").
     for(const m of read(file).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
