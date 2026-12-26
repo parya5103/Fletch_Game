@@ -486,14 +486,15 @@ console.log('# canonical Arrow Out guide links');
   check('strategy guide remains source-managed and links to the canonical how-to-play guide',
     strategy.includes('rel="canonical" href="https://gogocompany.in/arrowout/strategy.html"') &&
     strategy.includes('href="guide/"') && !strategy.includes('about.html'));
-  check('game navigation links directly to the indexable guide',
-    (gameHtml.match(/href="guide\//g) || []).length >= 1 &&
-    !/href="about\.html"/.test(gameHtml));
+  check('game navigation links directly to the exact canonical guide route',
+    gameHtml.includes('href="guide/"') && !gameHtml.includes('href="about.html"'));
   check('legacy about URL remains noindex and points its social URL at the canonical guide',
-    /name="robots" content="noindex, follow"/.test(legacyGuide) &&
-    /property="og:url" content="https:\/\/gogocompany\.in\/arrowout\/guide\//.test(legacyGuide));
+    legacyGuide.includes('name="robots" content="noindex, follow"') &&
+    legacyGuide.includes('property="og:url" content="https://gogocompany.in/arrowout/guide/"'));
   check('legacy structured data identifies the canonical guide, not the redirect',
-    !/https:\/\/gogocompany\.in\/arrowout\/about\.html/.test(legacyGuide));
+    legacyGuide.includes('"url": "https://gogocompany.in/arrowout/guide/"') &&
+    legacyGuide.includes('"@id": "https://gogocompany.in/arrowout/guide/#webpage"') &&
+    !legacyGuide.includes('https://gogocompany.in/arrowout/about.html'));
 }
 
 console.log('# SEO metadata sanity');
