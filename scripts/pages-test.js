@@ -198,6 +198,15 @@ test('Arrow Out guide page has a distinct search snippet and canonical', () => {
   assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/arrowout/strategy.html"'));
   assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
   assert.ok(!strategy.includes('about.html'));
+  const strategySchemaMatch = strategy.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  assert.ok(strategySchemaMatch, 'strategy guide should expose structured data');
+  const strategySchema = JSON.parse(strategySchemaMatch[1]);
+  const strategyFaq = strategySchema['@graph'].find(node => node['@type'] === 'FAQPage');
+  const visibleStrategyFaq = [...strategy.matchAll(/<h3>([^<]+)<\\/h3>\\s*<p>([\\s\\S]*?)<\\/p>/g)]
+    .map(([, question, answer]) => ({ question, answer: answer.replace(/<[^>]*>/g, '').replace(/\\s+/g, ' ').trim() }));
+  assert.deepEqual(strategyFaq.mainEntity.map(item => item.name), visibleStrategyFaq.map(item => item.question));
+  assert.deepEqual(strategyFaq.mainEntity.map(item => item.acceptedAnswer.text), visibleStrategyFaq.map(item => item.answer));
+
   assert.ok(guide.includes('href="../strategy.html"'), 'how-to-play guide should link to the strategy guide');
   const schemaMatch = guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schemaMatch, 'guide should expose crawlable structured data');
