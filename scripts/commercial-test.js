@@ -392,15 +392,17 @@ function runAll(deps) {
     assert.strictEqual(env.Game.claimStarChest(NaN), false, 'NaN rejected');
   });
 
-  test('Service worker bumped to arrow-out-v51 with story.js precached', function () {
-    assert.ok(deps.swSrc.indexOf('arrow-out-v51') !== -1, 'v51 cache name present');
+  test('Service worker bumped to arrow-out-v52 with story.js precached', function () {
+    assert.ok(deps.swSrc.indexOf('arrow-out-v52') !== -1, 'v52 cache name present');
     assert.strictEqual(deps.swSrc.indexOf('arrow-out-v47'), -1, 'v47 cache name gone');
     assert.ok(deps.swSrc.indexOf("'./js/story.js'") !== -1, 'story.js precached');
     assert.ok(deps.swSrc.indexOf("'./js/map.js'") !== -1, 'map.js precached');
+    assert.ok(deps.swSrc.indexOf("'./guide/'") !== -1, 'canonical guide route precached');
+    assert.ok(deps.swSrc.indexOf("'./strategy.html'") !== -1, 'strategy guide precached');
   });
 
-  test('PWA module reports v51', function () {
-    assert.ok(deps.pwaSrc.indexOf("'v51'") !== -1, 'v51 reported');
+  test('PWA module reports v52', function () {
+    assert.ok(deps.pwaSrc.indexOf("'v52'") !== -1, 'v52 reported');
     assert.strictEqual(deps.pwaSrc.indexOf("'v47'"), -1, 'v47 gone');
   });
 

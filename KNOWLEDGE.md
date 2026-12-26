@@ -19,7 +19,7 @@ https://parya5103.github.io/Fletch_Game/ (standalone GitHub Pages from this repo
 - Web PWA: index.html + css/ + js/ modules (game, render, main, storage, pwa, ui, map, story,
   audio, bgfx, haptics, reminders, ads, analytics, gogo-notifications), sw.js service worker,
   manifest.webmanifest. Player saves live in localStorage under the arrowOut.v2 key.
-- sw.js: cache name holds a versioned cache (currently arrow-out-v51); install uses cache;
+- sw.js: cache name holds a versioned cache (currently arrow-out-v52); install uses cache;
 reload,
   activate cleans arrow-out-* caches only, page posts SKIP_WAITING on updatefound, reload
   guarded against loops. Registered by js/pwa.js.
@@ -87,6 +87,7 @@ reload,
 - Native Android app + generated/validated level catalog merged (Nov 2026).
 - Fake rewarded-ad demo removed (PR #61); GA4 analytics on (PR #62); SEO guide landing page
   (PR #63); visitor-facing GitHub links removed from public pages (PR #26).
+- Canonical guide route is `guide/index.html` (`/arrowout/guide/`); `about.html` is a noindex redirect alias. `guide/` and `strategy.html` are precached for offline use. Keep `strategy.html` in this source repo because the central product sync uses rsync --delete.
 
 ## PENDING / NOT VERIFIED (honest state)
 

@@ -478,6 +478,25 @@ console.log('# skins shop sanity');
   check('new skins are flagged for the shop badge', ['aurora', 'lava', 'toxic', 'carnival', 'rainbow'].every(id => GC.SKINS[id] && GC.SKINS[id].isNew === true));
 }
 
+console.log('# canonical Arrow Out guide links');
+{
+  const gameHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const legacyGuide = fs.readFileSync(path.join(__dirname, '..', 'about.html'), 'utf8');
+  const strategy = fs.readFileSync(path.join(__dirname, '..', 'strategy.html'), 'utf8');
+  check('strategy guide remains source-managed and links to the canonical how-to-play guide',
+    strategy.includes('rel="canonical" href="https://gogocompany.in/arrowout/strategy.html"') &&
+    strategy.includes('href="guide/"') && !strategy.includes('about.html'));
+  check('game navigation links directly to the exact canonical guide route',
+    gameHtml.includes('href="guide/"') && !gameHtml.includes('href="about.html"'));
+  check('legacy about URL remains noindex and points its social URL at the canonical guide',
+    legacyGuide.includes('name="robots" content="noindex, follow"') &&
+    legacyGuide.includes('property="og:url" content="https://gogocompany.in/arrowout/guide/"'));
+  check('legacy structured data identifies the canonical guide, not the redirect',
+    legacyGuide.includes('"url": "https://gogocompany.in/arrowout/guide/"') &&
+    legacyGuide.includes('"@id": "https://gogocompany.in/arrowout/guide/#webpage"') &&
+    !legacyGuide.includes('https://gogocompany.in/arrowout/about.html'));
+}
+
 console.log('# SEO metadata sanity');
 {
   const contactHtml = fs.readFileSync(path.join(__dirname, '..', 'contact.html'), 'utf8');

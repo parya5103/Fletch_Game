@@ -90,13 +90,13 @@ test('no-JavaScript fallback is a native required GET mailto form with only subj
   assert.match(html,/name="referrer" content="no-referrer"/);
   assert(!/window\.open\(/.test(html),'explicit same-tab link avoids popup blocking and opener access');
 });
-test('all local page links exist and home/Settings expose About, Contact, Privacy', () => {
+test('all local page links exist and home/Settings expose Guide, Contact, Privacy', () => {
   const index=read('index.html');
   const home=index.match(/<nav class="site-links"[\s\S]*?<\/nav>/)[0];
   const settings=index.slice(index.indexOf('id="dlg-settings"'),index.indexOf('id="dlg-settings"')+13000);
-  for(const section of [home,settings]) for(const file of ['about.html','contact.html','privacy.html'])
+  for(const section of [home,settings]) for(const file of ['guide/','contact.html','privacy.html'])
     assert(section.includes(`href="${file}"`),file);
-  for(const file of ['index.html','about.html','contact.html','privacy.html']) {
+  for(const file of ['index.html','about.html','contact.html','privacy.html','strategy.html']) {
     const text=read(file),ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length,`duplicate IDs in ${file}`);
     for(const match of text.matchAll(/\bhref="([^"#]+)(?:#[^"]*)?"/g)) {
@@ -137,7 +137,7 @@ test('no visitor-facing GitHub links remain on the public info pages', () => {
 test('public pages are precached with matching worker/display version and valid inline JS', () => {
   const sw=read('sw.js'),version=read('js/pwa.js').match(/var VERSION = '(v\d+)'/)[1];
   assert.equal(sw.match(/const CACHE = 'arrow-out-(v\d+)'/)[1],version);
-  for(const file of ['contact.html','about.html','privacy.html']) assert(sw.includes(`'./${file}'`));
+  for(const file of ['contact.html','about.html','guide/','strategy.html','privacy.html']) assert(sw.includes(`'./${file}'`));
   for(const file of ['index.html','contact.html','about.html','privacy.html'])
     // Inline-JS check: skip <script> data blocks the browser would not run as JS (e.g. type="application/ld+json").
     for(const m of read(file).matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)){
@@ -194,6 +194,20 @@ test('Arrow Out guide page has a distinct search snippet and canonical', () => {
   assert.ok(guide.includes('rel="icon"') && guide.includes('https://gogocompany.in/favicon.svg'));
   assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
   assert.ok(guide.includes('clear blocked exit corridors'));
+  const strategy = read('strategy.html');
+  assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/arrowout/strategy.html"'));
+  assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
+  assert.ok(!strategy.includes('about.html'));
+  const strategySchemaMatch = strategy.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(strategySchemaMatch, 'strategy guide should expose structured data');
+  const strategySchema = JSON.parse(strategySchemaMatch[1]);
+  const strategyFaq = strategySchema['@graph'].find(node => node['@type'] === 'FAQPage');
+  const visibleStrategyFaq = [...strategy.matchAll(/<h3>([^<]+)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, question, answer]) => ({ question, answer: answer.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim() }));
+  assert.deepEqual(strategyFaq.mainEntity.map(item => item.name), visibleStrategyFaq.map(item => item.question));
+  assert.deepEqual(strategyFaq.mainEntity.map(item => item.acceptedAnswer.text), visibleStrategyFaq.map(item => item.answer));
+
+  assert.ok(guide.includes('href="../strategy.html"'), 'how-to-play guide should link to the strategy guide');
   const schemaMatch = guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schemaMatch, 'guide should expose crawlable structured data');
   const schema = JSON.parse(schemaMatch[1]);
