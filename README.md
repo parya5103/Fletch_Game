@@ -85,7 +85,7 @@ This README is the repository's canonical overview and agent handoff; dated `aud
 - Campaign heads are placed with clear exits, then tails grow backwards; reverse placement order solves the puzzle. Counts interpolate monotonically across anchors (1:20, 10:28, 50:50, 200:130, 500:300, 800:500, 1000:600). Generation retries deterministically and rejects incomplete/invalid boards. Daily challenges use the separate deterministic date-seeded generator. Never fake counts or duplicate paths.
 - `js/main.js` controls load/restore, occupancy, input, hints, undo, bonuses and wins; `js/ui.js` controls dialogs/HUD, navigation and shop. Home → Continue restores a snapshot; level selection/restart generates that level anew. Home saves immediately; last-arrow restoration completes exactly once. Preserve stale-callback guards and one-time bonus rewards.
 - `js/render.js` provides a **rectangular viewport around square puzzles**, uniform Fit, independent pan bounds, camera hit conversion, culling and cached stationary arrows. Zoom/focus gives 44px cells; drag/pinch/cancel must never launch or lose a heart. Two backing canvases follow viewport size at capped DPR2. Audio/haptics are optional; missing APIs cannot block core play.
-- Home exposes Continue, Play, daily, map, shop, stats, achievements and settings. About/Contact/Privacy are linked on Home and Settings; How to play links to About. Public pages cross-link and return to the game. Shop has Board Skins/Arrow Skins tabs, **5 board themes and 17 arrow cosmetics**, including six distinct designs and free defaults. `GameCore.COSMETICS` is the source of IDs/prices. Live previews do not spend/equip; `Storage.cosmeticAction` atomically buys/equips using earned coins, prevents duplicate charges and rolls back persistence failures. No payments or ad SDK.
+- Home exposes Continue, Play, daily, map, shop, stats, achievements and settings. Guide/Contact/Privacy are linked on Home and Settings; the canonical guide links to the strategy guide. `about.html` remains a noindex redirect alias. Public pages cross-link and return to the game. Shop has Board Skins/Arrow Skins tabs, **5 board themes and 17 arrow cosmetics**, including six distinct designs and free defaults. `GameCore.COSMETICS` is the source of IDs/prices. Live previews do not spend/equip; `Storage.cosmeticAction` atomically buys/equips using earned coins, prevents duplicate charges and rolls back persistence failures. No payments or ad SDK.
 
 ### Save compatibility
 
@@ -129,7 +129,9 @@ Inspect current `main`, actual code and relevant tests before relying on old aud
 | Path | Purpose |
 |---|---|
 | `index.html` | App shell — markup, inline critical CSS, dialog overlays |
-| `about.html` | About the game + how-to-play text page (rules, features and qualified browser coverage) |
+| `guide/index.html` | Canonical, indexable how-to-play guide |
+| `strategy.html` | Source-managed board strategy guide |
+| `about.html` | Legacy noindex redirect to `guide/`
 | `privacy.html` | Privacy policy page (what the game stores, notification data, deletion) |
 | `contact.html` | Contact page — prepares a local subject/message draft; opening its link sends text to GitHub in a URL before public issue submission |
 | `css/styles.css` | Full stylesheet |
