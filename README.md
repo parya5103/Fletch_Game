@@ -131,7 +131,7 @@ Inspect current `main`, actual code and relevant tests before relying on old aud
 | `index.html` | App shell — markup, inline critical CSS, dialog overlays |
 | `guide/index.html` | Canonical, indexable how-to-play guide |
 | `strategy.html` | Source-managed board strategy guide |
-| `about.html` | Legacy noindex redirect to `guide/`
+| `about.html` | Legacy noindex redirect to `guide/` |
 | `privacy.html` | Privacy policy page (what the game stores, notification data, deletion) |
 | `contact.html` | Contact page — prepares a local subject/message draft; opening its link sends text to GitHub in a URL before public issue submission |
 | `css/styles.css` | Full stylesheet |
