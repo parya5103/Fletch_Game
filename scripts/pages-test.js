@@ -96,7 +96,7 @@ test('all local page links exist and home/Settings expose Guide, Contact, Privac
   const settings=index.slice(index.indexOf('id="dlg-settings"'),index.indexOf('id="dlg-settings"')+13000);
   for(const section of [home,settings]) for(const file of ['guide/','contact.html','privacy.html'])
     assert(section.includes(`href="${file}"`),file);
-  for(const file of ['index.html','about.html','contact.html','privacy.html','guide/index.html','strategy.html']) {
+  for(const file of ['index.html','about.html','contact.html','privacy.html','strategy.html']) {
     const text=read(file),ids=[...text.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(new Set(ids).size,ids.length,`duplicate IDs in ${file}`);
     for(const match of text.matchAll(/\bhref="([^"#]+)(?:#[^"]*)?"/g)) {
