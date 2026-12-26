@@ -482,6 +482,10 @@ console.log('# canonical Arrow Out guide links');
 {
   const gameHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
   const legacyGuide = fs.readFileSync(path.join(__dirname, '..', 'about.html'), 'utf8');
+  const strategy = fs.readFileSync(path.join(__dirname, '..', 'strategy.html'), 'utf8');
+  check('strategy guide remains source-managed and links to the canonical how-to-play guide',
+    /rel="canonical" href="https:\\/\\/gogocompany\\.in\\/arrowout\\/strategy\\.html"/.test(strategy) &&
+    /href="guide\\/"/.test(strategy) && !/about\\.html/.test(strategy));
   check('game navigation links directly to the indexable guide',
     (gameHtml.match(/href="guide\//g) || []).length >= 1 &&
     !/href="about\.html"/.test(gameHtml));
