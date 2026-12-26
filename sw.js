@@ -1,12 +1,12 @@
 /**
  * Arrow Out! Service Worker
- * Version: v51
+ * Version: v52
  * Audit fixes: notification privacy, saved settings, interrupted game restoration,
  * and the GoGo Central backend CSP migration for already-installed PWAs.
  * Handles caching for offline gameplay
  */
 
-const CACHE = 'arrow-out-v51';
+const CACHE = 'arrow-out-v52';
 // Only obsolete caches that belong to THIS game (arrow-out-*) are ever deleted,
 // so other apps served from the same origin keep their caches.
 const CACHE_PREFIX = 'arrow-out-';
@@ -14,6 +14,8 @@ const CORE_ASSETS = [
   './',
   './index.html',
   './about.html',
+  './guide/',
+  './strategy.html',
   './privacy.html',
   './contact.html',
   './css/styles.css',
