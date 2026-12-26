@@ -478,6 +478,21 @@ console.log('# skins shop sanity');
   check('new skins are flagged for the shop badge', ['aurora', 'lava', 'toxic', 'carnival', 'rainbow'].every(id => GC.SKINS[id] && GC.SKINS[id].isNew === true));
 }
 
+console.log('# canonical Arrow Out guide links');
+{
+  const gameHtml = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const legacyGuide = fs.readFileSync(path.join(__dirname, '..', 'about.html'), 'utf8');
+  check('game navigation links directly to the indexable guide',
+    /href="guide\/" /.test(gameHtml) === false &&
+    (gameHtml.match(/href="guide\//g) || []).length >= 1 &&
+    !/href="about\.html"/.test(gameHtml));
+  check('legacy about URL remains noindex and points its social URL at the canonical guide',
+    /name="robots" content="noindex, follow"/.test(legacyGuide) &&
+    /property="og:url" content="https:\/\/gogocompany\.in\/arrowout\/guide\//.test(legacyGuide));
+  check('legacy structured data identifies the canonical guide, not the redirect',
+    !/https:\/\/gogocompany\.in\/arrowout\/about\.html/.test(legacyGuide));
+}
+
 console.log('# SEO metadata sanity');
 {
   const contactHtml = fs.readFileSync(path.join(__dirname, '..', 'contact.html'), 'utf8');
