@@ -195,10 +195,10 @@ test('Arrow Out guide page has a distinct search snippet and canonical', () => {
   assert.equal([...guide.matchAll(/<h1\b/gi)].length, 1);
   assert.ok(guide.includes('clear blocked exit corridors'));
   const strategy = read('strategy.html');
-  assert.match(strategy, /rel="canonical" href="https:\\/\\/gogocompany\\.in\\/arrowout\\/strategy\\.html"/);
-  assert.match(strategy, /href="guide\\/"/, 'strategy guide should link to the canonical how-to-play page');
-  assert.doesNotMatch(strategy, /about\\.html/);
-  assert.match(guide, /href="\\.\\.\\/strategy\\.html"/, 'how-to-play guide should link to the strategy guide');
+  assert.ok(strategy.includes('rel="canonical" href="https://gogocompany.in/arrowout/strategy.html"'));
+  assert.ok(strategy.includes('href="guide/"'), 'strategy guide should link to the canonical how-to-play page');
+  assert.ok(!strategy.includes('about.html'));
+  assert.ok(guide.includes('href="../strategy.html"'), 'how-to-play guide should link to the strategy guide');
   const schemaMatch = guide.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(schemaMatch, 'guide should expose crawlable structured data');
   const schema = JSON.parse(schemaMatch[1]);
