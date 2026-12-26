@@ -87,6 +87,7 @@ reload,
 - Native Android app + generated/validated level catalog merged (Nov 2026).
 - Fake rewarded-ad demo removed (PR #61); GA4 analytics on (PR #62); SEO guide landing page
   (PR #63); visitor-facing GitHub links removed from public pages (PR #26).
+- Canonical guide route is `guide/index.html` (`/arrowout/guide/`); `about.html` is a noindex redirect alias. Keep `strategy.html` in this source repo because the central product sync uses rsync --delete.
 
 ## PENDING / NOT VERIFIED (honest state)
 
